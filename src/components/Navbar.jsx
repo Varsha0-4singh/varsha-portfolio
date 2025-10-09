@@ -1,7 +1,19 @@
-import React from 'react';
+
+import { useState } from 'react';
 import { Container, Row, Col, Nav } from 'react-bootstrap';
+import { FaBars, FaTimes } from 'react-icons/fa';
 
 const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <Container
       fluid
@@ -13,11 +25,12 @@ const Navbar = () => {
         left: 0,
         width: '100%',
         zIndex: 1030,
-        boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
+        boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
+        transition: 'all 0.3s ease',
       }}
     >
-      <Row className="align-items-center">
-        <Col xs={6} md={3}>
+      <Row className="align-items-center justify-content-between">
+        <Col xs={6} md={3} className="d-flex align-items-center">
           <a
             href="#home"
             style={{
@@ -28,34 +41,134 @@ const Navbar = () => {
               color: 'white',
               cursor: 'pointer',
               transition: 'color 0.3s ease',
+              display: 'flex',
+              alignItems: 'center',
             }}
             onMouseEnter={(e) => (e.target.style.color = '#ff4081')}
             onMouseLeave={(e) => (e.target.style.color = 'white')}
           >
-            Varsha </a>
+            <span style={{ 
+              background: 'linear-gradient(45deg, #ff4081, #ff6ec7)', 
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              marginRight: '5px'
+            }}>Varsha</span>
+          </a>
         </Col>
 
-        <Col xs={6} md={6} className="d-none d-md-block">
+        {/* Desktop Navigation */}
+        <Col md={6} className="d-none d-md-block">
           <Nav className="justify-content-end">
-            <Nav.Link href="#home" style={{ color: 'white', marginRight: '1.5rem', fontWeight: '500' }}>Home</Nav.Link>
-            <Nav.Link href="#about" style={{ color: 'white', marginRight: '1.5rem', fontWeight: '500' }}>About Me</Nav.Link>
-            <Nav.Link href="#services" style={{ color: 'white', marginRight: '1.5rem', fontWeight: '500' }}>Services</Nav.Link>
-            <Nav.Link href="#portfolio" style={{ color: 'white', marginRight: '1.5rem', fontWeight: '500' }}>Portfolio</Nav.Link>
-            <Nav.Link href="#contact" style={{ color: 'white', fontWeight: '500' }}>Contact</Nav.Link>
+            {['Home', 'About', 'Services', 'Portfolio', 'Contact'].map((item) => (
+              <Nav.Link
+                key={item}
+                href={`#${item.toLowerCase().replace(' ', '')}`}
+                style={{
+                  color: 'white',
+                  marginRight: '1.5rem',
+                  fontWeight: '500',
+                  position: 'relative',
+                  transition: 'all 0.3s ease',
+                }}
+                className="nav-link-custom"
+              >
+                {item}
+              </Nav.Link>
+            ))}
           </Nav>
         </Col>
 
-        {/* Optional: Mobile menu (uncomment if needed) */}
-        {/* <Col xs={12} md={3} className="d-md-none text-center mt-3">
-          <Nav className="d-flex flex-column align-items-center">
-            <Nav.Link href="#home" style={{ color: 'white', fontWeight: '500' }}>Home</Nav.Link>
-            <Nav.Link href="#about" style={{ color: 'white', fontWeight: '500' }}>About Me</Nav.Link>
-            <Nav.Link href="#services" style={{ color: 'white', fontWeight: '500' }}>Services</Nav.Link>
-            <Nav.Link href="#portfolio" style={{ color: 'white', fontWeight: '500' }}>Portfolio</Nav.Link>
-            <Nav.Link href="#contact" style={{ color: 'white', fontWeight: '500' }}>Contact</Nav.Link>
-          </Nav>
-        </Col> */}
+        {/* Mobile Menu Button */}
+        <Col xs={6} className="d-md-none text-end">
+          <button
+            onClick={toggleMenu}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'white',
+              fontSize: '1.5rem',
+              cursor: 'pointer',
+              padding: '5px',
+              outline: 'none',
+              transition: 'transform 0.3s ease',
+            }}
+            aria-label="Toggle navigation menu"
+          >
+            {isMenuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </Col>
       </Row>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`d-md-none ${isMenuOpen ? 'show' : ''}`}
+        style={{
+          maxHeight: isMenuOpen ? '500px' : '0',
+          overflow: 'hidden',
+          transition: 'max-height 0.5s ease-in-out, opacity 0.3s ease',
+          opacity: isMenuOpen ? 1 : 0,
+        }}
+      >
+        <Nav className="flex-column mt-3">
+          {['Home', 'About', 'Services', 'Portfolio', 'Contact'].map((item) => (
+            <Nav.Link
+              key={item}
+              href={`#${item.toLowerCase().replace(' ', '')}`}
+              onClick={closeMenu}
+              style={{
+                color: 'white',
+                fontWeight: '500',
+                padding: '10px 0',
+                borderBottom: '1px solid rgba(255,255,255,0.1)',
+                transition: 'all 0.3s ease',
+              }}
+              className="mobile-nav-link"
+            >
+              {item}
+            </Nav.Link>
+          ))}
+        </Nav>
+      </div>
+
+      {/* Custom styles */}
+      <style jsx>{`
+        .nav-link-custom::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: linear-gradient(90deg, #ff4081, #ff6ec7);
+          transition: width 0.3s ease;
+        }
+        .nav-link-custom:hover::after {
+          width: 100%;
+        }
+        .nav-link-custom:hover {
+          color: #ff6ec7 !important;
+        }
+        .mobile-nav-link:hover {
+          color: #ff6ec7 !important;
+          padding-left: 10px !important;
+        }
+        @media (max-width: 767px) {
+          .mobile-nav-link {
+            animation: slideIn 0.3s ease forwards;
+            opacity: 0;
+          }
+          @keyframes slideIn {
+            from {
+              opacity: 0;
+              transform: translateY(10px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        }
+      `}</style>
     </Container>
   );
 };

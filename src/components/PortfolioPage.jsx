@@ -30,7 +30,7 @@ const PortfolioPage = () => {
     },
     {
       id: 5,
-      title: "Tropicart — React Fruit E-Commerce App",
+      title: "Tropicart —  Fruit E-Commerce App",
       category: "Frontend Project",
       image: p2,
       gradient: 'linear-gradient(135deg, #ff4081, #673ab7)',
@@ -71,12 +71,12 @@ const PortfolioPage = () => {
   return (
     <Container
       id="portfolio"
-      className="py-5"
+      className=""
       style={{
         backgroundColor: '#0f0c0c',
         color: 'white',
-        minHeight: '100vh',
-        padding: '5rem 1rem'
+        minHeight: 'calc(100vh - 100px)',
+        padding: '2rem 1rem'
       }}
     >
       {/* ========== Heading ========== */}
@@ -151,12 +151,12 @@ const PortfolioPage = () => {
                 />
               </div>
 
-              {/* Content Section - FIXED HEIGHT */}
+              {/* Content Section */}
               <div
+                className="portfolio-content"
                 style={{
-                  padding: '1.5rem',
+                  padding: '1rem',
                   backgroundColor: project.highlight ? 'rgba(156, 39, 176, 0.08)' : 'transparent',
-                  minHeight: '140px', // 👈 Forces uniform card height
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between'
@@ -186,16 +186,12 @@ const PortfolioPage = () => {
                   {project.title}
                 </h3>
                 <p
+                  className="project-description"
                   style={{
                     fontSize: '0.9rem',
                     color: '#ccc',
                     lineHeight: '1.5',
-                    margin: '0',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    display: '-webkit-box',
-                    WebkitLineClamp: 3, // 👈 Limits to 3 lines
-                    WebkitBoxOrient: 'vertical'
+                    margin: '0'
                   }}
                 >
                   {project.description}
@@ -206,7 +202,7 @@ const PortfolioPage = () => {
         ))}
       </Row>
 
-      {/* Animations */}
+      {/* Animations & Responsive Fixes */}
       <style jsx>{`
         @keyframes fadeInDown {
           from { opacity: 0; transform: translateY(-30px); }
@@ -217,12 +213,35 @@ const PortfolioPage = () => {
           to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Mobile-first: allow full description */
+        .project-description {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .portfolio-content {
+          min-height: 180px;
+        }
+
         @media (max-width: 768px) {
           .portfolio-item {
-            min-height: auto !important;
+            min-height: auto;
           }
-          p {
-            -webkit-line-clamp: 2 !important;
+
+          .portfolio-content {
+            min-height: auto; /* Allow natural height */
+            padding: 1.25rem;
+          }
+
+          .project-description {
+            display: block;
+            overflow: hidden;
+          }
+
+          /* Slightly increase image height on mobile for balance */
+          .portfolio-item > div:first-child {
+            height: 220px !important;
           }
         }
       `}</style>

@@ -1,166 +1,216 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Button, Image } from 'react-bootstrap';
 import varsha from '../assets/varsha.jpg';
 
 const Homepage = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isHovered, setIsHovered] = useState(null);
+
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
+  const handleConnect = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleResume = () => {
+    window.open('/VarshaResume.pdf', '_blank');
+  };
+
   return (
-    <Container id='home'
-      className="py-5 text-center"
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#0f0c0c',
-        minHeight: '100vh',
-        padding: '2rem 1rem'
-      }}
-    >
-      <Row className="w-100">
-        <Col md={12}>
-          <Image
-            src={varsha}
-            roundedCircle
-            alt="Varsha Singh"
-            style={{
-              width: '200px',
-              height: '200px',
-              objectFit: 'cover',
-              border: '4px solid white',
-              boxShadow: '0 0 25px rgba(255, 64, 129, 0.6)',
-              animation: 'fadeInUp 1s ease-out',
-              margin: '0 auto'
-            }}
-          />
+    <>
+      <Container 
+        id='home'
+        fluid
+        className={`d-flex align-items-center justify-content-center ${isLoaded ? 'fade-in' : ''}`}
+        style={{
+          backgroundColor: '#0f0c0c',
+          fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+          marginTop: '70px', // Adjust if navbar height changes
+          minHeight: 'calc(100vh - 100px)', 
+          paddingBottom: '1rem'
+        }}
+      >
+        <Row className="w-100 justify-content-center">
+          <Col xs={11} sm={10} md={9} lg={8} xl={7} className="text-center">
+            
+            {/* Profile Image */}
+            <div className="position-relative d-inline-block mt-4 md-4">
+              <Image
+                src={varsha}
+                roundedCircle
+                alt="Varsha Singh"
+                className="profile-img"
+                style={{
+                  width: 'clamp(140px, 20vw, 200px)',
+                  height: 'clamp(140px, 20vw, 200px)',
+                  objectFit: 'cover',
+                  border: '4px solid white',
+                  boxShadow: '0 0 25px rgba(47, 46, 46, 0.6)',
+                  animation: 'fadeInUp 1s ease-out',
+                  transition: 'transform 0.3s ease'
+                }}
+                onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
+                onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+              />
+              <div 
+                className="position-absolute top-0 start-0 w-100 h-100 rounded-circle"
+                style={{
+                  background: 'radial-gradient(circle, rgba(255, 64, 129, 0.3) 0%, rgba(103, 58, 183, 0.1) 70%, transparent 100%)',
+                  animation: 'pulse 2s infinite',
+                  zIndex: -1
+                }}
+              />
+            </div>
 
-          <h1
-            style={{
-              fontSize: '2.6rem',
-              margin: '1.5rem auto',
-              lineHeight: '1.3',
-              maxWidth: '90%',
-              background: 'linear-gradient(90deg, #ff4081, #673ab7)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              position: 'relative',
-              animation: 'fadeInDown 1s ease-out',
-              fontWeight: '700'
-            }}
-          >
-            I'm VARSHA SINGH, Full-Stack Web Developer based in India.
-          </h1>
-
-          <p
-            style={{
-              fontSize: '1.1rem',
-              color: '#ccc',
-              maxWidth: '700px',
-              margin: '1.2rem auto',
-              animation: 'fadeIn 1s ease-out',
-              lineHeight: '1.6',
-              padding: '0 1rem'
-            }}
-          >
-            I am a Full-Stack Developer from Indore, India, with hands-on experience in developing end-to-end web applications using React.js, Node.js, and MongoDB for diverse clients and projects.
-          </p>
-
-          <div style={{ marginTop: '2rem', animation: 'fadeInUp 1s ease-out', display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Button
-              variant="primary"
+            {/* Main Title */}
+            <h1 
+              className="mb-4 mb-md-5 fw-bold"
               style={{
-                background: 'linear-gradient(90deg, #9c27b0, #ff9800)',
-                border: 'none',
-                padding: '0.85rem 2rem',
-                borderRadius: '30px',
-                fontWeight: 'bold',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                fontSize: '1rem'
-              }}
-              onClick={() => {
-                const contactSection = document.getElementById('contact');
-                if (contactSection) {
-                  contactSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.transform = 'translateY(-3px)';
-                e.target.style.boxShadow = '0 6px 20px rgba(255, 152, 0, 0.5)';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = 'none';
+                fontSize: 'clamp(1.5rem, 5vw, 2.6rem)',
+                lineHeight: '1.3',
+                animation: 'fadeInDown 1s ease-out',
+                color: 'white'
               }}
             >
-              Connect with me
-            </Button>
+              I'm <span style={{
+                background: 'linear-gradient(90deg, #ff4081, #673ab7)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}>VARSHA SINGH</span>, 
+              <br className="d-none d-sm-block" />
+              <span className="d-block d-sm-inline"> Full-Stack Web Developer based in India.</span>
+            </h1>
 
-            <Button
-              variant="outline-light"
+            {/* Description */}
+            <p 
+              className="mx-auto mb-4 mb-md-5"
               style={{
-                padding: '0.85rem 2rem',
-                borderRadius: '30px',
-                fontWeight: 'bold',
-                transition: 'all 0.3s ease',
-                fontSize: '1rem'
-              }}
-              onClick={() => {
-                window.open('/VarshaResume.pdf', '_blank');
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.background = 'white';
-                e.target.style.color = '#0f0c0c';
-                e.target.style.transform = 'translateY(-3px)';
-                e.target.style.boxShadow = '0 6px 15px rgba(255, 255, 255, 0.2)';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.background = 'transparent';
-                e.target.style.color = 'white';
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = 'none';
+                fontSize: 'clamp(0.95rem, 2vw, 1.1rem)',
+                color: '#ccc',
+                maxWidth: '700px',
+                lineHeight: '1.6',
+                animation: 'fadeIn 1s ease-out 0.3s both',
+                padding: '0 1rem'
               }}
             >
-              My resume
-            </Button>
-          </div>
-        </Col>
-      </Row>
+              I am a Full-Stack Developer from Indore, India, with hands-on experience in developing end-to-end web applications using React.js, Node.js, and MongoDB for diverse clients and projects.
+            </p>
 
-      {/* Animations */}
-      <style jsx>{`
+            {/* Buttons */}
+            <div 
+              className="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3 gap-md-4"
+              style={{ animation: 'fadeInUp 1s ease-out 0.6s both' }}
+            >
+              <Button
+                variant="primary"
+                className="connect-btn px-4 px-md-5 py-2 py-md-3"
+                onClick={handleConnect}
+                onMouseEnter={() => setIsHovered('connect')}
+                onMouseLeave={() => setIsHovered(null)}
+                style={{
+                  background: 'linear-gradient(90deg, #9c27b0, #ff9800)',
+                  border: 'none',
+                  borderRadius: '30px',
+                  fontWeight: 'bold',
+                  fontSize: 'clamp(0.9rem, 2vw, 1rem)',
+                  transition: 'all 0.3s ease',
+                  transform: isHovered === 'connect' ? 'translateY(-3px)' : 'translateY(0)',
+                  boxShadow: isHovered === 'connect' ? '0 6px 20px rgba(255, 152, 0, 0.5)' : 'none',
+                  minWidth: 'clamp(150px, 30vw, 200px)'
+                }}
+              >
+                Connect with me
+              </Button>
+
+              <Button
+                variant="outline-light"
+                className="resume-btn px-4 px-md-5 py-2 py-md-3"
+                onClick={handleResume}
+                onMouseEnter={() => setIsHovered('resume')}
+                onMouseLeave={() => setIsHovered(null)}
+                style={{
+                  borderRadius: '30px',
+                  fontWeight: 'bold',
+                  fontSize: 'clamp(0.9rem, 2vw, 1rem)',
+                  transition: 'all 0.3s ease',
+                  background: isHovered === 'resume' ? 'white' : 'transparent',
+                  color: isHovered === 'resume' ? '#0f0c0c' : 'white',
+                  transform: isHovered === 'resume' ? 'translateY(-3px)' : 'translateY(0)',
+                  boxShadow: isHovered === 'resume' ? '0 6px 15px rgba(255, 255, 255, 0.2)' : 'none',
+                  minWidth: 'clamp(150px, 30vw, 200px)'
+                }}
+              >
+                My resume
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+
+      {/* Global Styles */}
+      <style jsx global>{`
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
         }
+        
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(30px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        
         @keyframes fadeInDown {
           from { opacity: 0; transform: translateY(-30px); }
           to { opacity: 1; transform: translateY(0); }
         }
-
-        @media (max-width: 768px) {
-          h1 {
-            font-size: 2rem !important;
-          }
-          p {
-            font-size: 1rem !important;
-            padding: 0 0.5rem;
-          }
+        
+        @keyframes pulse {
+          0% { transform: scale(1); opacity: 0.7; }
+          50% { transform: scale(1.05); opacity: 0.9; }
+          100% { transform: scale(1); opacity: 0.7; }
         }
-
-        @media (max-width: 576px) {
-          h1 {
-            font-size: 1.8rem !important;
-          }
-          .btn {
-            width: 100%;
-            max-width: 280px;
-          }
+        
+        .fade-in {
+          animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        /* Smooth scrolling for all browsers */
+        html {
+          scroll-behavior: smooth;
+        }
+        
+        /* Button focus states for accessibility */
+        .connect-btn:focus,
+        .resume-btn:focus {
+          outline: 2px solid #ff4081;
+          outline-offset: 2px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+          width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+          background: #0f0c0c;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+          background: linear-gradient(90deg, #ff4081, #673ab7);
+          border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+          background: linear-gradient(90deg, #ff6091, #7750b7);
         }
       `}</style>
-    </Container>
+    </>
   );
 };
 

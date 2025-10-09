@@ -5,12 +5,12 @@ const ContactPage = () => {
     return (
         <Container
             id="contact"
-            className="py-5"
+            className=""
             style={{
                 backgroundColor: '#0f0c0c',
                 color: 'white',
-                minHeight: '100vh',
-                padding: '4rem 2rem',
+                minHeight: 'calc(100vh - 120px)',
+                padding: '0rem 2rem',
                 fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
             }}
         >
@@ -91,26 +91,83 @@ const ContactPage = () => {
                         </p>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'flex-start', margin: '0 auto', maxWidth: '300px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                            <a
+                                href="mailto:varsha123singh.singrauli@gmail.com"
+                                style={{
+                                    textDecoration: 'none',
+                                    color: 'inherit',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.8rem',
+                                    cursor: 'pointer'
+                                }}
+                            >
                                 <span style={{
-                                    fontSize: '1.4rem',
+                                    fontSize: '1.2rem',
                                     background: 'linear-gradient(90deg, #ff4081, #673ab7)',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',
                                     fontWeight: 'bold'
                                 }}>✉️</span>
-                                <span style={{ color: '#ff9800', fontSize: '1.1rem' }}>varsha123singh.singrauli@gmail.com</span>
-                            </div>
+                                <span style={{ color: '#ff9800', fontSize: '16px' }}>
+                                    varsha123singh.singrauli@gmail.com
+                                </span>
+                            </a>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                                <span style={{
-                                    fontSize: '1.4rem',
-                                    background: 'linear-gradient(90deg, #ff4081, #673ab7)',
-                                    WebkitBackgroundClip: 'text',
-                                    WebkitTextFillColor: 'transparent',
-                                    fontWeight: 'bold'
-                                }}>📞</span>
-                                <span style={{ color: '#ff9800', fontSize: '1.1rem' }}>+9755329037</span>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                {/* WhatsApp */}
+                                <a
+                                    href="https://wa.me/919755329037"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{
+                                        textDecoration: 'none',
+                                        color: 'inherit',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.8rem',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    <span style={{
+                                        fontSize: '1.4rem',
+                                        background: 'linear-gradient(90deg, #25D366, #128C7E)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        fontWeight: 'bold'
+                                    }}>
+                                        💬
+                                    </span>
+                                    <span style={{ color: '#25D366', fontSize: '16px', fontWeight: '500' }}>
+                                        WhatsApp
+                                    </span>
+                                </a>
+
+                                {/* Call */}
+                                <a
+                                    href="tel:+919755329037"
+                                    style={{
+                                        textDecoration: 'none',
+                                        color: 'inherit',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.8rem',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    <span style={{
+                                        fontSize: '16px',
+                                        background: 'linear-gradient(90deg, #ff4081, #673ab7)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        fontWeight: 'bold'
+                                    }}>
+                                        📞
+                                    </span>
+                                    <span style={{ color: '#ff9800', fontSize: '16px', fontWeight: '500' }}>
+                                        Call: 9755329037
+                                    </span>
+                                </a>
                             </div>
 
                             {/* <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
@@ -126,7 +183,7 @@ const ContactPage = () => {
 
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
                                 <span style={{
-                                    fontSize: '1.4rem',
+                                    fontSize: '16px',
                                     background: 'linear-gradient(90deg, #ff4081, #673ab7)',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',
@@ -194,11 +251,7 @@ const ContactPage = () => {
                     <p style={{ color: '#ccc', fontSize: '0.9rem', margin: '0' }}>
                         © 2025 Varsha Singh. All rights reserved.
                     </p>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginTop: '0.5rem' }}>
-                        <a href="#terms" style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.9rem' }}>Terms of Service</a>
-                        <a href="#privacy" style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.9rem' }}>Privacy Policy</a>
-                        <a href="#connect" style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.9rem' }}>Connect with me</a>
-                    </div>
+                    <p>"Seeking opportunities to learn, grow, and make an impact through code."</p>
                 </div>
             </div>
 

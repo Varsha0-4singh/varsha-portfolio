@@ -49,12 +49,12 @@ const ServicePage = () => {
     return (
         <Container
             id="services"
-            className="py-5"
+            className=""
             style={{
                 backgroundColor: '#0f0c0c',
                 color: 'white',
-                minHeight: '100vh',
-                padding: '5rem 1.5rem'
+                minHeight: 'calc(100vh - 100px)',
+                padding: '2rem 1.5rem'
             }}
         >
             {/* ========== Heading ========== */}
@@ -97,7 +97,10 @@ const ServicePage = () => {
                         key={service.id}
                         style={{
                             animation: `fadeInUp 0.8s ease-out ${index * 0.1}s forwards`,
-                            opacity: 0
+                            opacity: 0,
+                            textAlign: 'center',
+                            display: 'flex',
+                            alignItems: 'stretch'
                         }}
                     >
                         <div

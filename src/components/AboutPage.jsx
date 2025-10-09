@@ -54,16 +54,16 @@ const AboutPage = () => {
   return (
     <Container
       id="about"
-      className="py-5"
+      className=""
       style={{
         backgroundColor: '#0f0c0c',
         color: 'white',
-        minHeight: '100vh',
-        padding: '5rem 2rem'
+        padding: '1rem 2rem ', 
+        minHeight: 'calc(100vh - 150px)', 
       }}
     >
       {/* ========== Centered Intro Section ========== */}
-      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+      <div style={{ textAlign: 'center', marginBottom: '3rem' }}> {/* Reduced from 4rem to 3rem */}
         <h2
           style={{
             fontSize: '3rem',
@@ -152,15 +152,15 @@ const AboutPage = () => {
 
           {/* Stats Section */}
           <Row className="text-center" style={{ animation: 'fadeInUp 1s ease-out' }}>
-            <Col xs={12} md={4} className="mb-3 mb-md-0">
+            <Col xs={4} md={4} className="mb-3 mb-md-0">
               <div style={{ fontSize: '2.2rem', fontWeight: 'bold', color: '#ff9800' }}>10+</div>
               <div style={{ fontSize: '0.9rem', color: '#ccc' }}>Projects Delivered</div>
             </Col>
-            <Col xs={12} md={4} className="mb-3 mb-md-0" style={{ borderLeft: '1px solid #444', borderRight: '1px solid #444' }}>
+            <Col xs={4} md={4} className="mb-3 mb-md-0" style={{ borderLeft: '1px solid #444', borderRight: '1px solid #444' }}>
               <div style={{ fontSize: '2.2rem', fontWeight: 'bold', color: '#ff4081' }}> 5 Months</div>
               <div style={{ fontSize: '0.9rem', color: '#ccc' }}>Experience</div>
             </Col>
-            <Col xs={12} md={4}>
+            <Col xs={4} md={4}>
               <div style={{ fontSize: '2.2rem', fontWeight: 'bold', color: '#673ab7' }}>5+</div>
               <div style={{ fontSize: '0.9rem', color: '#ccc' }}>Happy Clients</div>
             </Col>
